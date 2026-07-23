@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary: #E23744;
+  }
+  
+  body {
+    /* Prevents pull-to-refresh on mobile browsers for a native app feel */
+    overscroll-behavior-y: none;
+    
+    /* Fix for iOS viewport issue where nav bar hides bottom content */
+    height: 100dvh;
+    
+    background-color: #F8F8F8;
+    color: #1C1C1C;
+    
+    /* Disables tap highlights on links and buttons for Android */
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.sticky-bottom-sheet {
+  /* Handles iOS Home Indicator safely */
+  padding-bottom: env(safe-area-inset-bottom, 16px);
+}
